@@ -155,7 +155,7 @@ mod win {
         let t = wide0(OsStr::new(target));
         // SAFETY: both are NUL-terminated and live across the call.
         let ok = unsafe { CreateSymbolicLinkW(l.as_ptr(), t.as_ptr(), flags) };
-        if ok { Ok(()) } else { Err(last_error()) }
+        if ok != 0 { Ok(()) } else { Err(last_error()) }
     }
 
     fn show<E: std::fmt::Debug>(r: Result<(), E>) -> String {
@@ -195,7 +195,7 @@ mod win {
         let st = unsafe {
             let info = base.cast::<FILE_RENAME_INFORMATION>();
             match ex {
-                None => (&raw mut (*info).Anonymous.ReplaceIfExists).write(true),
+                None => (&raw mut (*info).Anonymous.ReplaceIfExists).write(1u8),
                 Some(flags) => (&raw mut (*info).Anonymous.Flags).write(flags),
             }
             (&raw mut (*info).RootDirectory).write(td.as_raw_handle() as HANDLE);
