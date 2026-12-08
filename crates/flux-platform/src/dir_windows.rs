@@ -391,16 +391,16 @@ impl DirHandle for StdDir {
         let last_error = || std::io::Error::last_os_error().raw_os_error().unwrap_or(0) as u32;
         // SAFETY: both buffers are live NUL-terminated UTF-16 strings that outlive the call.
         let mut ok = unsafe { CreateSymbolicLinkW(link_path.as_ptr(), payload.as_ptr(), flags) };
-        let mut code = if ok { 0 } else { last_error() };
+        let mut code = if ok != 0 { 0 } else { last_error() };
         // Ruling R15: ERROR_INVALID_PARAMETER is what an OS that does not know the unprivileged flag answers (as
         // Rust std handles it): retry ONCE without that flag, and map the retry's error if it fails too.
-        if !ok && code == windows_sys::Win32::Foundation::ERROR_INVALID_PARAMETER {
+        if ok == 0 && code == windows_sys::Win32::Foundation::ERROR_INVALID_PARAMETER {
             let without = flags & !SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE;
             // SAFETY: as above.
             ok = unsafe { CreateSymbolicLinkW(link_path.as_ptr(), payload.as_ptr(), without) };
-            code = if ok { 0 } else { last_error() };
+            code = if ok != 0 { 0 } else { last_error() };
         }
-        if !ok {
+        if ok == 0 {
             // ERROR_ACCESS_DENIED is what Windows answers when the name is held by a DIRECTORY (measured on
             // the hosted runner). The trait contract is AlreadyExists when anything holds the name, so look
             // through the handle (no-follow) and report that; a name that is not there keeps the denial.
@@ -1408,7 +1408,7 @@ fn delete_open(h: &OwnedHandle) -> i32 {
     ) {
         return status;
     }
-    let mut info = FILE_DISPOSITION_INFORMATION { DeleteFile: true };
+    let mut info = FILE_DISPOSITION_INFORMATION { DeleteFile: 1 };
     let mut iosb: IO_STATUS_BLOCK = unsafe { std::mem::zeroed() };
     // SAFETY: `info` is a live FILE_DISPOSITION_INFORMATION of the size given, and the handle outlives the call.
     unsafe {
@@ -1650,7 +1650,7 @@ fn rename_at(fd: &OwnedHandle, f: &OsStr, td: &OwnedHandle, t: &OsStr, r: bool) 
     // into the trailing space the `[u16; 1]` placeholder stands for.
     unsafe {
         let info = base.cast::<FILE_RENAME_INFORMATION>();
-        (&raw mut (*info).Anonymous.ReplaceIfExists).write(r);
+        (&raw mut (*info).Anonymous.ReplaceIfExists).write(if r { 1u8 } else { 0u8 });
         (&raw mut (*info).RootDirectory).write(td.as_raw_handle() as HANDLE);
         (&raw mut (*info).FileNameLength).write(name_bytes as u32);
         std::ptr::copy_nonoverlapping(
@@ -1810,7 +1810,7 @@ fn link_at(fd: &OwnedHandle, f: &OsStr, td: &OwnedHandle, t: &OsStr) -> Result<(
     // space the `[u16; 1]` placeholder stands for. ReplaceIfExists stays false (zeroed): never replace.
     unsafe {
         let info = base.cast::<FILE_LINK_INFORMATION>();
-        (&raw mut (*info).Anonymous.ReplaceIfExists).write(false);
+        (&raw mut (*info).Anonymous.ReplaceIfExists).write(0u8);
         (&raw mut (*info).RootDirectory).write(td.as_raw_handle() as HANDLE);
         (&raw mut (*info).FileNameLength).write(name_bytes as u32);
         std::ptr::copy_nonoverlapping(
