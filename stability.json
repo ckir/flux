@@ -1,51 +1,51 @@
 {
  "pairs": {
   "linux/large/cp": {
-   "calibrated": "2026-12-07T15:20:24Z",
-   "cv": 0.0655,
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.1216,
    "image": "20261129.15.1",
    "source": "calibration",
    "stable": false
   },
   "linux/large/rsync": {
-   "calibrated": "2026-12-07T15:20:24Z",
-   "cv": 0.1526,
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.0318,
    "image": "20261129.15.1",
    "source": "calibration",
    "stable": false
   },
   "linux/mixed/cp": {
-   "calibrated": "2026-12-07T15:20:24Z",
-   "cv": 0.2368,
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.1728,
    "image": "20261129.15.1",
    "source": "calibration",
    "stable": false
   },
   "linux/mixed/rsync": {
-   "calibrated": "2026-12-07T15:20:24Z",
-   "cv": 0.1863,
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.213,
    "image": "20261129.15.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/cp": {
-   "calibrated": "2026-12-07T15:20:24Z",
-   "cv": 0.1789,
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.2139,
    "image": "20261129.15.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/rsync": {
-   "calibrated": "2026-12-07T15:20:24Z",
-   "cv": 0.0914,
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.2417,
    "image": "20261129.15.1",
    "source": "calibration",
    "stable": false
   },
   "macos/large/cp": {
-   "calibrated": "2026-11-30T14:13:26Z",
-   "cv": 0.1792,
-   "image": "20261123.0526.1",
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.2238,
+   "image": "20261130.0538.1",
    "source": "calibration",
    "stable": false
   },
@@ -57,53 +57,53 @@
    "stable": false
   },
   "macos/mixed/cp": {
-   "calibrated": "2026-11-30T14:13:26Z",
-   "cv": 0.1354,
-   "image": "20261123.0526.1",
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.1152,
+   "image": "20261130.0538.1",
    "source": "calibration",
    "stable": false
   },
   "macos/mixed/rsync": {
-   "calibrated": "2026-11-30T14:13:26Z",
-   "cv": 0.1717,
-   "image": "20261123.0526.1",
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.1611,
+   "image": "20261130.0538.1",
    "source": "calibration",
    "stable": false
   },
   "macos/small/cp": {
-   "calibrated": "2026-11-30T14:13:26Z",
-   "cv": 0.1204,
-   "image": "20261123.0526.1",
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.1064,
+   "image": "20261130.0538.1",
    "source": "calibration",
    "stable": false
   },
   "macos/small/rsync": {
-   "calibrated": "2026-11-30T14:13:26Z",
-   "cv": 0.0687,
-   "image": "20261123.0526.1",
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.1409,
+   "image": "20261130.0538.1",
    "source": "calibration",
    "stable": false
   },
   "windows/large/robocopy": {
-   "calibrated": "2026-12-07T15:20:24Z",
-   "cv": 0.1139,
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.021,
    "image": "20261129.326.1",
    "source": "calibration",
-   "stable": false
+   "stable": true
   },
   "windows/mixed/robocopy": {
-   "calibrated": "2026-12-07T15:20:24Z",
-   "cv": 0.056,
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.0731,
    "image": "20261129.326.1",
    "source": "calibration",
    "stable": false
   },
   "windows/small/robocopy": {
-   "calibrated": "2026-12-07T15:20:24Z",
-   "cv": 0.0182,
+   "calibrated": "2026-12-08T04:57:55Z",
+   "cv": 0.0667,
    "image": "20261129.326.1",
    "source": "calibration",
-   "stable": true
+   "stable": false
   }
  },
  "schema": 1
