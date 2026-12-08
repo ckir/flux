@@ -316,7 +316,7 @@ fn a_delete_pending_name_is_occupied_to_a_create_and_gone_to_an_open() {
         .share_mode(FILE_SHARE_ALL)
         .open(tmp.path().join(NAME))
         .expect("open for delete");
-    let info = FILE_DISPOSITION_INFO { DeleteFile: true };
+    let info = FILE_DISPOSITION_INFO { DeleteFile: 1u8 };
     // SAFETY: `info` is a live FILE_DISPOSITION_INFO of the size given; the handle is open.
     let ok = unsafe {
         SetFileInformationByHandle(
