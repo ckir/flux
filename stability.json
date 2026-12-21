@@ -1,43 +1,43 @@
 {
  "pairs": {
   "linux/large/cp": {
-   "calibrated": "2026-12-21T21:07:16Z",
-   "cv": 0.0058,
+   "calibrated": "2026-12-21T22:19:55Z",
+   "cv": 0.0589,
    "image": "20261214.36.1",
    "source": "calibration",
-   "stable": true
+   "stable": false
   },
   "linux/large/rsync": {
-   "calibrated": "2026-12-21T21:07:16Z",
-   "cv": 0.0283,
+   "calibrated": "2026-12-21T22:19:55Z",
+   "cv": 0.0335,
    "image": "20261214.36.1",
    "source": "calibration",
-   "stable": true
+   "stable": false
   },
   "linux/mixed/cp": {
-   "calibrated": "2026-12-21T21:07:16Z",
-   "cv": 0.1608,
+   "calibrated": "2026-12-21T22:19:55Z",
+   "cv": 0.1933,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/mixed/rsync": {
-   "calibrated": "2026-12-21T21:07:16Z",
-   "cv": 0.1161,
+   "calibrated": "2026-12-21T22:19:55Z",
+   "cv": 0.1197,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/cp": {
-   "calibrated": "2026-12-21T21:07:16Z",
-   "cv": 0.0866,
+   "calibrated": "2026-12-21T22:19:55Z",
+   "cv": 0.1151,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/rsync": {
-   "calibrated": "2026-12-21T21:07:16Z",
-   "cv": 0.099,
+   "calibrated": "2026-12-21T22:19:55Z",
+   "cv": 0.1233,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
@@ -85,25 +85,25 @@
    "stable": false
   },
   "windows/large/robocopy": {
-   "calibrated": "2026-12-21T21:07:16Z",
-   "cv": 0.075,
+   "calibrated": "2026-12-21T22:19:55Z",
+   "cv": 0.045,
    "image": "20261213.340.1",
    "source": "calibration",
    "stable": false
   },
   "windows/mixed/robocopy": {
-   "calibrated": "2026-12-21T21:07:16Z",
-   "cv": 0.0762,
+   "calibrated": "2026-12-21T22:19:55Z",
+   "cv": 0.0409,
    "image": "20261213.340.1",
    "source": "calibration",
    "stable": false
   },
   "windows/small/robocopy": {
-   "calibrated": "2026-12-21T21:07:16Z",
-   "cv": 0.0347,
+   "calibrated": "2026-12-21T22:19:55Z",
+   "cv": 0.0207,
    "image": "20261213.340.1",
    "source": "calibration",
-   "stable": false
+   "stable": true
   }
  },
  "schema": 1
