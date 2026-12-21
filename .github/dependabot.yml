@@ -2,6 +2,8 @@
 #
 # Patch and minor updates are collected into ONE grouped PR per ecosystem and
 # auto-merged once CI is green (see .github/workflows/dependabot-automerge.yml).
+# EXCEPTION: cargo is currently ungrouped (one PR per dependency, still auto-merged);
+# see the note in the cargo entry below.
 # Major updates are deliberately excluded from the group, so each arrives as its
 # own PR and waits for a human — majors are where MSRV bumps, breaking API
 # changes and licence changes live, and deny.toml's allow-list is not advisory.
@@ -19,22 +21,20 @@ updates:
       time: "06:00"
       timezone: Europe/Athens
     open-pull-requests-limit: 10
-    # Workaround for dependabot/dependabot-core#17352: a root manifest that is both a [package] and the
-    # [workspace] root, with `workspace = true` inheritance, makes the fetcher add a `../Cargo.toml` alias of
-    # the root manifest, and the grouped update then fails with "No Cargo.toml!". Excluding the alias keeps
-    # the group. If GitHub rejects `..` here or the error persists, drop the `groups:` block instead.
-    # Remove this once #17352 ships.
-    exclude-paths:
-      - "../Cargo.toml"
     commit-message:
       prefix: chore
       include: scope
-    groups:
-      cargo-minor-patch:
-        patterns: ["*"]
-        update-types:
-          - minor
-          - patch
+    # NO `groups:` block for cargo, on purpose, until dependabot/dependabot-core#17352 ships. A root manifest that
+    # is both a [package] and the [workspace] root, with `workspace = true` inheritance, makes the fetcher add a
+    # `../Cargo.toml` alias of the root manifest, and the GROUPED update then fails with "No Cargo.toml!" (weekly
+    # runs on 2026-12-14 and 2026-12-21). Ungrouped updates never build the batch that crashes, and
+    # dependabot-automerge.yml still enables auto-merge on each patch or minor PR. Tried first and rejected by
+    # GitHub's validator: `exclude-paths: ["../Cargo.toml"]` ("must not include '..'"). When #17352 is fixed,
+    # restore:
+    #   groups:
+    #     cargo-minor-patch:
+    #       patterns: ["*"]
+    #       update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: "/"
