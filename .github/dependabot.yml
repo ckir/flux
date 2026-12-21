@@ -19,6 +19,13 @@ updates:
       time: "06:00"
       timezone: Europe/Athens
     open-pull-requests-limit: 10
+    # Workaround for dependabot/dependabot-core#17352: a root manifest that is both a [package] and the
+    # [workspace] root, with `workspace = true` inheritance, makes the fetcher add a `../Cargo.toml` alias of
+    # the root manifest, and the grouped update then fails with "No Cargo.toml!". Excluding the alias keeps
+    # the group. If GitHub rejects `..` here or the error persists, drop the `groups:` block instead.
+    # Remove this once #17352 ships.
+    exclude-paths:
+      - "../Cargo.toml"
     commit-message:
       prefix: chore
       include: scope
