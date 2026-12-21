@@ -1,44 +1,44 @@
 {
  "pairs": {
   "linux/large/cp": {
-   "calibrated": "2026-12-14T20:11:33Z",
-   "cv": 0.0276,
-   "image": "20261129.15.1",
+   "calibrated": "2026-12-21T11:20:59Z",
+   "cv": 0.0108,
+   "image": "20261214.36.1",
    "source": "calibration",
    "stable": true
   },
   "linux/large/rsync": {
-   "calibrated": "2026-12-14T20:11:33Z",
-   "cv": 0.035,
-   "image": "20261129.15.1",
+   "calibrated": "2026-12-21T11:20:59Z",
+   "cv": 0.0184,
+   "image": "20261214.36.1",
    "source": "calibration",
-   "stable": false
+   "stable": true
   },
   "linux/mixed/cp": {
-   "calibrated": "2026-12-14T20:11:33Z",
-   "cv": 0.1363,
-   "image": "20261129.15.1",
+   "calibrated": "2026-12-21T11:20:59Z",
+   "cv": 0.1875,
+   "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/mixed/rsync": {
-   "calibrated": "2026-12-14T20:11:33Z",
-   "cv": 0.1009,
-   "image": "20261129.15.1",
+   "calibrated": "2026-12-21T11:20:59Z",
+   "cv": 0.1203,
+   "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/cp": {
-   "calibrated": "2026-12-14T20:11:33Z",
-   "cv": 0.1238,
-   "image": "20261129.15.1",
+   "calibrated": "2026-12-21T11:20:59Z",
+   "cv": 0.0318,
+   "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/rsync": {
-   "calibrated": "2026-12-14T20:11:33Z",
-   "cv": 0.1773,
-   "image": "20261129.15.1",
+   "calibrated": "2026-12-21T11:20:59Z",
+   "cv": 0.084,
+   "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
@@ -85,25 +85,25 @@
    "stable": false
   },
   "windows/large/robocopy": {
-   "calibrated": "2026-12-14T20:11:33Z",
-   "cv": 0.0296,
-   "image": "20261207.335.1",
+   "calibrated": "2026-12-21T11:20:59Z",
+   "cv": 0.0486,
+   "image": "20261213.340.1",
    "source": "calibration",
-   "stable": true
+   "stable": false
   },
   "windows/mixed/robocopy": {
-   "calibrated": "2026-12-14T20:11:33Z",
-   "cv": 0.0666,
-   "image": "20261207.335.1",
+   "calibrated": "2026-12-21T11:20:59Z",
+   "cv": 0.0475,
+   "image": "20261213.340.1",
    "source": "calibration",
    "stable": false
   },
   "windows/small/robocopy": {
-   "calibrated": "2026-12-14T20:11:33Z",
-   "cv": 0.026,
-   "image": "20261207.335.1",
+   "calibrated": "2026-12-21T11:20:59Z",
+   "cv": 0.0309,
+   "image": "20261213.340.1",
    "source": "calibration",
-   "stable": true
+   "stable": false
   }
  },
  "schema": 1
