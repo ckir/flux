@@ -45,10 +45,12 @@ jobs:
             target: aarch64-unknown-linux-gnu
             archive: tar.gz
             cross: true
-          - runner: macos-latest
+          # Uses `macos-15-intel` rather than `macos-latest` (`macos-26-arm64`) while GitHub's arm64
+          # macOS pool is capacity-constrained (revisit before `macos-15-intel` retires Nov 2027).
+          - runner: macos-15-intel
             target: x86_64-apple-darwin
             archive: tar.gz
-          - runner: macos-latest
+          - runner: macos-15-intel
             target: aarch64-apple-darwin
             archive: tar.gz
           - runner: windows-latest
