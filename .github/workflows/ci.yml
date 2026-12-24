@@ -1,36 +1,25 @@
 name: CI
 
 on:
-  # Every branch, not just main: a branch pushed BEFORE its pull request exists matched neither
-  # trigger and got zero checks, so work could sit on the remote untested for as long as the PR
-  # was unopened. `'**'` matches branch names containing a slash; it deliberately does NOT match
-  # tags, which would otherwise run the whole suite again on every release tag.
+  # Only main on push, not every branch: running on both `push: ["**"]` and `pull_request` fired CI
+  # twice for every PR commit (4 macOS runners per PR, 8 across two concurrent PRs against GitHub's
+  # 5-runner public-repo macOS cap). Because branch protection reads every check run for a required
+  # context, a runner-acquisition cancellation in either duplicate stream blocked the PR even when
+  # the other stream passed. Unopened branches can be checked via `workflow_dispatch` or a draft PR.
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
     branches: [main]
-  # Manual runs (`gh workflow run ci.yml --ref <branch>`), for when GitHub drops a push event and a pull request
-  # gets no checks.
+  # Manual runs (`gh workflow run ci.yml --ref <branch>`), for checking an unopened branch or when
+  # GitHub drops an event and a pull request gets no checks.
   workflow_dispatch:
 
-# Dedup WITHIN an event stream, never ACROSS one - the event name is in the key on purpose.
+# Dedup WITHIN an event stream, never ACROSS one - the event name is in the key on purpose so a
+# manual `workflow_dispatch` cannot cancel an in-flight `pull_request` run (a cancelled check run
+# still reports its contexts against the commit and blocks branch protection).
 #
-# MEASURED, and this cost a broken pull request before it was understood: keying only on the branch
-# put the push and pull_request runs for the same commit in one bucket, so GitHub cancelled one of
-# them. A cancelled check run still reports its contexts against that commit, so all eight REQUIRED
-# contexts appeared twice on the PR - once SUCCESS, once CANCELLED - and branch protection read the
-# cancelled ones. `mergeStateStatus` was BLOCKED; re-running the cancelled run to success flipped it
-# to UNSTABLE immediately, which is what identified the cause.
-#
-# So the two event streams are kept apart. A push to a PR branch does run CI twice, which is the
-# price of having branch pushes checked at all; at roughly a minute for eight jobs that is cheap,
-# and an unmergeable pull request is not.
-#
-# What the group still buys: a rapid second push cancels the first push's run. That run belongs to
-# the superseded commit, and contexts are per-commit, so cancelling it cannot affect the new head.
-#
-# Cancelling is scoped to feature branches. A run on main is the record of what that commit did, so
-# a rapid second push must not erase the first one's verdict.
+# A rapid second push to a PR branch cancels the superseded commit's `pull_request` run. Cancelling
+# is scoped to non-main refs so a rapid second push to main does not erase the first commit's record.
 concurrency:
   group: ci-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: ${{ github.ref_name != 'main' }}
@@ -123,8 +112,12 @@ jobs:
     # status check, so it would never report and every pull request would stay blocked. macOS needs its
     # own run because `stat` field widths differ there (`st_mode: u16`, `st_dev: i32`), so a cast that is
     # required on macOS is a lint on Linux and the reverse; the test job compiles macOS but never lints it.
+    #
+    # Uses `macos-15-intel` rather than `macos-latest` (`macos-26-arm64`) while GitHub's arm64 macOS
+    # pool is capacity-constrained (jobs repeatedly timed out at 15m without acquiring a runner).
+    # `macos-15-intel` is supported until Nov 2027; revisit once `macos-latest` capacity stabilises.
     name: Clippy (macOS)
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -168,12 +161,22 @@ jobs:
   test:
     # Flux is a filesystem engine: hardlinks, symlinks, sparse files, reflinks and
     # path case-folding all differ per platform, so every OS is a first-class gate.
+    #
+    # `matrix.os` keeps the required branch-protection check name (`Test (macos-latest)`) unchanged
+    # while `matrix.runner` routes macOS onto `macos-15-intel` (off the congested `macos-26-arm64`
+    # pool). Revisit once `macos-latest` arm64 capacity stabilises (before Nov 2027 retirement).
     name: Test (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        include:
+          - os: ubuntu-latest
+            runner: ubuntu-latest
+          - os: macos-latest
+            runner: macos-15-intel
+          - os: windows-latest
+            runner: windows-latest
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
