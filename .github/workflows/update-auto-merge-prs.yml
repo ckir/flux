@@ -7,11 +7,13 @@ name: Update auto-merge PRs
 # auto-merge, and drafts, are left alone.
 #
 # Token: an update made with the workflow's own GITHUB_TOKEN does not trigger new workflow runs, so the
-# required checks would never run on the updated branch and auto-merge would stay stuck. Therefore:
-# - a Dependabot pull request is asked to rebase (a comment is enough, and Dependabot's own push runs CI);
-# - any other pull request is updated with PR_UPDATER_TOKEN, a fine-grained personal access token scoped
-#   to this repository only, with Contents and Pull requests set to read and write. Without that secret
-#   the workflow names the pull request in a warning instead.
+# required checks would never run on the updated branch and auto-merge would stay stuck. And Dependabot
+# rejects `@dependabot rebase` comments posted by github-actions[bot] ("only users with push access can
+# use that command"). Therefore both paths use PR_UPDATER_TOKEN, a fine-grained personal access token
+# scoped to this repository only, with Contents and Pull requests set to read and write:
+# - a Dependabot pull request is asked to rebase via PR_UPDATER_TOKEN (Dependabot's own push runs CI);
+# - any other pull request is updated via PR_UPDATER_TOKEN (`gh pr update-branch`).
+# Without that secret the workflow names the pull request in a warning instead.
 #
 # Nothing here checks out or runs pull request code.
 
@@ -49,13 +51,13 @@ jobs:
             behind=$(gh api "repos/$GH_REPO/compare/$head...main" --jq '.ahead_by')
             if [ "$behind" = "0" ]; then
               echo "#$number is up to date with main"
+            elif [ -z "$UPDATER_TOKEN" ]; then
+              echo "::warning::#$number is $behind commit(s) behind main, but PR_UPDATER_TOKEN is not set; update it by hand"
             elif [ "$author" = "app/dependabot" ]; then
-              gh pr comment "$number" --body "@dependabot rebase"
+              GH_TOKEN="$UPDATER_TOKEN" gh pr comment "$number" --body "@dependabot rebase"
               echo "::notice::#$number is $behind commit(s) behind main: asked Dependabot to rebase"
-            elif [ -n "$UPDATER_TOKEN" ]; then
+            else
               GH_TOKEN="$UPDATER_TOKEN" gh pr update-branch "$number"
               echo "::notice::#$number was $behind commit(s) behind main: updated"
-            else
-              echo "::warning::#$number is $behind commit(s) behind main, but PR_UPDATER_TOKEN is not set; update it by hand"
             fi
           done
