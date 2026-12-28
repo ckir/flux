@@ -1,42 +1,42 @@
 {
  "pairs": {
   "linux/large/cp": {
-   "calibrated": "2026-12-28T12:24:57Z",
+   "calibrated": "2026-12-28T13:17:13Z",
    "cv": 0.0079,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": true
   },
   "linux/large/rsync": {
-   "calibrated": "2026-12-28T12:24:57Z",
+   "calibrated": "2026-12-28T13:17:13Z",
    "cv": 0.0144,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": true
   },
   "linux/mixed/cp": {
-   "calibrated": "2026-12-28T12:24:57Z",
+   "calibrated": "2026-12-28T13:17:13Z",
    "cv": 0.1598,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/mixed/rsync": {
-   "calibrated": "2026-12-28T12:24:57Z",
+   "calibrated": "2026-12-28T13:17:13Z",
    "cv": 0.1091,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/cp": {
-   "calibrated": "2026-12-28T12:24:57Z",
+   "calibrated": "2026-12-28T13:17:13Z",
    "cv": 0.093,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/rsync": {
-   "calibrated": "2026-12-28T12:24:57Z",
+   "calibrated": "2026-12-28T13:17:13Z",
    "cv": 0.1287,
    "image": "20261214.36.1",
    "source": "calibration",
@@ -85,21 +85,21 @@
    "stable": false
   },
   "windows/large/robocopy": {
-   "calibrated": "2026-12-28T12:24:57Z",
+   "calibrated": "2026-12-28T13:17:13Z",
    "cv": 0.0425,
    "image": "20261213.340.1",
    "source": "calibration",
    "stable": false
   },
   "windows/mixed/robocopy": {
-   "calibrated": "2026-12-28T12:24:57Z",
+   "calibrated": "2026-12-28T13:17:13Z",
    "cv": 0.0826,
    "image": "20261213.340.1",
    "source": "calibration",
    "stable": false
   },
   "windows/small/robocopy": {
-   "calibrated": "2026-12-28T12:24:57Z",
+   "calibrated": "2026-12-28T13:17:13Z",
    "cv": 0.0576,
    "image": "20261213.340.1",
    "source": "calibration",
