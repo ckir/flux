@@ -1,43 +1,43 @@
 {
  "pairs": {
   "linux/large/cp": {
-   "calibrated": "2026-12-28T20:16:52Z",
-   "cv": 0.1618,
+   "calibrated": "2026-12-29T08:18:46Z",
+   "cv": 0.0671,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/large/rsync": {
-   "calibrated": "2026-12-28T20:16:52Z",
-   "cv": 0.1359,
+   "calibrated": "2026-12-29T08:18:46Z",
+   "cv": 0.0745,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/mixed/cp": {
-   "calibrated": "2026-12-28T20:16:52Z",
-   "cv": 0.0675,
+   "calibrated": "2026-12-29T08:18:46Z",
+   "cv": 0.1595,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/mixed/rsync": {
-   "calibrated": "2026-12-28T20:16:52Z",
-   "cv": 0.0813,
+   "calibrated": "2026-12-29T08:18:46Z",
+   "cv": 0.1275,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/cp": {
-   "calibrated": "2026-12-28T20:16:52Z",
-   "cv": 0.0739,
+   "calibrated": "2026-12-29T08:18:46Z",
+   "cv": 0.1573,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
   },
   "linux/small/rsync": {
-   "calibrated": "2026-12-28T20:16:52Z",
-   "cv": 0.1494,
+   "calibrated": "2026-12-29T08:18:46Z",
+   "cv": 0.2538,
    "image": "20261214.36.1",
    "source": "calibration",
    "stable": false
@@ -85,22 +85,22 @@
    "stable": false
   },
   "windows/large/robocopy": {
-   "calibrated": "2026-12-28T20:16:52Z",
-   "cv": 0.0582,
+   "calibrated": "2026-12-29T08:18:46Z",
+   "cv": 0.065,
    "image": "20261213.340.1",
    "source": "calibration",
    "stable": false
   },
   "windows/mixed/robocopy": {
-   "calibrated": "2026-12-28T20:16:52Z",
-   "cv": 0.0511,
+   "calibrated": "2026-12-29T08:18:46Z",
+   "cv": 0.0461,
    "image": "20261213.340.1",
    "source": "calibration",
    "stable": false
   },
   "windows/small/robocopy": {
-   "calibrated": "2026-12-28T20:16:52Z",
-   "cv": 0.041,
+   "calibrated": "2026-12-29T08:18:46Z",
+   "cv": 0.0431,
    "image": "20261213.340.1",
    "source": "calibration",
    "stable": false
